@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "created_utc": "2026-11-10T13:37:13.804399+00:00",
+  "band": "medium",
+  "hard_access": false,
+  "fixed_cps_reward": {
+    "3d": {
+      "R_GOAL": 1000.0,
+      "R_CAUGHT": 220.0,
+      "R_OOB": 220.0,
+      "R_TIMEOUT": 500.0,
+      "goal_time_w": 1500.0,
+      "timeout_dist_w": 400.0,
+      "step_cost": 0.08,
+      "ctrl_cost": 0.08,
+      "jerk_cost_w": 0.08,
+      "progress_w": 2.4,
+      "align_w": 1.1,
+      "los_rate_goal_w": 0.5,
+      "centerline_y_w": 0.35,
+      "centerline_z_w": 0.35,
+      "safety_w": 0.1,
+      "danger_w": 0.4,
+      "danger_dist_penalty_w": 0.5
+    },
+    "aero": {
+      "R_GOAL": 1000.0,
+      "R_CAUGHT": 220.0,
+      "R_OOB": 220.0,
+      "R_CRASH": 500.0,
+      "R_TIMEOUT": 500.0,
+      "goal_time_w": 1500.0,
+      "timeout_dist_w": 400.0,
+      "step_cost": 0.08,
+      "ctrl_cost": 0.08,
+      "jerk_cost_w": 0.08,
+      "aero_sat_cost": 0.08,
+      "energy_cost": 0.04,
+      "progress_w": 2.4,
+      "align_w": 1.1,
+      "los_rate_goal_w": 0.5,
+      "centerline_y_w": 0.35,
+      "centerline_z_w": 0.35,
+      "safety_w": 0.1,
+      "danger_w": 0.4,
+      "danger_dist_penalty_w": 0.5
+    }
+  },
+  "reward_semantics": "R00 complete-control task reward, fixed for every CPS; sum actual rewards over at most five physical steps; no expert-dependent reward, no extra switch/residual penalty.",
+  "discount": "gamma=0.999 per high-level decision, matching old CPS convention; not a per-physical-step gamma claim.",
+  "domains": "original frozen 3D and original frozen Aero; no axis80 or altered difficulty",
+  "ablation_blocks": [
+    [
+      "R00",
+      "R01"
+    ],
+    [
+      "R02",
+      "R03"
+    ],
+    [
+      "R04",
+      "R05"
+    ],
+    [
+      "R06",
+      "R07"
+    ],
+    [
+      "R08",
+      "R09"
+    ]
+  ],
+  "ablation_selection": "Reward-mechanism adjacent ID pairs fixed without outcome ranking; all 20 experts per domain balanced across A/B/AB. Entire block on one host.",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "common_configuration": {
+    "physical_budget": 20000000,
+    "n_envs": 8,
+    "period": 5,
+    "rollout_steps": 1024,
+    "batch_size": 512,
+    "n_epochs": 10,
+    "width": 256,
+    "gamma": 0.999,
+    "gae_lambda": 0.95,
+    "learning_rate": 0.0003,
+    "entropy_coefficient": 0.01,
+    "clip_range": 0.2,
+    "checkpoint_interval": 2000000,
+    "development_n": 256,
+    "eval_workers": 4,
+    "reward_id": "R00",
+    "reward_trace": true,
+    "split": "train"
+  },
+  "ablation_jobs": 180,
+  "exploration_jobs": 27,
+  "total_jobs": 207,
+  "requested_physical_steps": 4140000000,
+  "seeds_train": "scenario=1500000000 + domain_index*200000000 + seed*1000000 + episode_case_id; reset=scenario+100000000; case_id<1000000",
+  "seeds_dev": "scenario=731000000 + domain_index*10000000 + case_id; reset=841000000 + domain_index*10000000 + case_id; 256 cases",
+  "data_boundary": "Medium-fit only for search pools, fresh Medium scenarios for CPS interaction; dev identities disjoint from train; Medium-audit and fresh Hard final evaluation require frozen candidates.",
+  "checkpoint_selection": [
+    "Medium-dev success count descending",
+    "mean fixed-task raw return descending",
+    "earlier physical checkpoint"
+  ],
+  "endpoint_and_selected_saved": true,
+  "expert_freezing": "Easy-selected checkpoint and its own frozen normalizer; verified SHA256",
+  "historical_exposure": "Old Hard results were reported. No Hard artifacts are read for this protocol or pool selection. Future final assessment needs fresh unseen Hard cases; historical distribution exposure must be disclosed.",
+  "oracle_note": "Whole-episode union is descriptive coverage; neither actual CPS success nor a strict dynamic-switching bound.",
+  "limitations": [
+    "one training seed per low-level expert",
+    "node library versions differ; every matched six-pair block stays on one node",
+    "no formal causal A*B interaction identification"
+  ],
+  "recovery": "No overwrite or silent model-only resume; technical retries must preserve outputs and receive a new retry ID.",
+  "final_evaluation": "No automatic Hard access. Freeze candidates before Medium-audit and fresh Hard; never tune from those results.",
+  "rule_scope": "Initial jobs train CPS-NN. CPS-Rule extraction is not silently substituted for a trained switching policy."
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+runs/
+eval/
+perturb/
+logs/
+*.zip
+*.pkl
+*.pt
+*.npz
+*.tgz
+scripts/deploy/
+scripts/hosts.json

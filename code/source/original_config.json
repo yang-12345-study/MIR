@@ -1,0 +1,114 @@
+{
+  "3d": {
+    "meta": {
+      "domain": "3d",
+      "variant": "residual",
+      "seed": 0,
+      "total": 5000000,
+      "ckpt_every": 500000,
+      "reward_weights": {
+        "progress_w": 0.8,
+        "goal_time_w": 500.0,
+        "align_w": 0.8,
+        "danger_w": 2.2,
+        "safety_w": 0.55,
+        "danger_dist_penalty_w": 1.1,
+        "step_cost": 0.03,
+        "R_GOAL": 1000.0,
+        "R_CAUGHT": 220.0,
+        "R_OOB": 220.0,
+        "R_TIMEOUT": 500.0
+      },
+      "train_band": "easy",
+      "test_bands": [
+        "medium",
+        "hard"
+      ],
+      "gate_params": 147205,
+      "ent_coef": 0.004
+    },
+    "ppo": {
+      "num_timesteps": 5013504,
+      "learning_rate": 0.0003,
+      "n_envs": 16,
+      "n_steps": 2048,
+      "batch_size": 512,
+      "n_epochs": 10,
+      "gamma": 0.999,
+      "gae_lambda": 0.95,
+      "ent_coef": 0.004,
+      "max_grad_norm": 0.5,
+      "vf_coef": 0.5,
+      "target_kl": null,
+      "normalize_advantage": true,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            256,
+            256
+          ],
+          "vf": [
+            256,
+            256
+          ]
+        }
+      }
+    }
+  },
+  "aero": {
+    "meta": {
+      "domain": "aero",
+      "variant": "residual",
+      "seed": 0,
+      "total": 5000000,
+      "ckpt_every": 500000,
+      "reward_weights": {
+        "progress_w": 0.8,
+        "goal_time_w": 500.0,
+        "align_w": 0.8,
+        "danger_w": 2.2,
+        "safety_w": 0.55,
+        "danger_dist_penalty_w": 1.1,
+        "step_cost": 0.03,
+        "R_GOAL": 1000.0,
+        "R_CAUGHT": 220.0,
+        "R_OOB": 220.0,
+        "R_TIMEOUT": 500.0
+      },
+      "train_band": "easy",
+      "test_bands": [
+        "medium",
+        "hard"
+      ],
+      "gate_params": 152325,
+      "ent_coef": 0.004
+    },
+    "ppo": {
+      "num_timesteps": 5013504,
+      "learning_rate": 0.0003,
+      "n_envs": 16,
+      "n_steps": 2048,
+      "batch_size": 512,
+      "n_epochs": 10,
+      "gamma": 0.999,
+      "gae_lambda": 0.95,
+      "ent_coef": 0.004,
+      "max_grad_norm": 0.5,
+      "vf_coef": 0.5,
+      "target_kl": null,
+      "normalize_advantage": true,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            256,
+            256
+          ],
+          "vf": [
+            256,
+            256
+          ]
+        }
+      }
+    }
+  }
+}

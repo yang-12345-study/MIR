@@ -1,0 +1,162 @@
+{
+ "P01": {
+  "name": "balanced",
+  "kind": "family anchor",
+  "weights": {
+   "step": 0.05,
+   "prog": 1.0,
+   "safe": 0.5,
+   "danger": 0.5,
+   "ctrl": 0.01,
+   "goal": 1000.0,
+   "goal_time": 0.0,
+   "caught": 220.0,
+   "oob": 220.0,
+   "timeout": 500.0
+  }
+ },
+ "P03": {
+  "name": "prog_high",
+  "kind": "single-term",
+  "weights": {
+   "step": 0.05,
+   "prog": 3.0,
+   "safe": 0.5,
+   "danger": 0.5,
+   "ctrl": 0.01,
+   "goal": 1000.0,
+   "goal_time": 0.0,
+   "caught": 220.0,
+   "oob": 220.0,
+   "timeout": 500.0
+  }
+ },
+ "P09": {
+  "name": "caught_high",
+  "kind": "single-term",
+  "weights": {
+   "step": 0.05,
+   "prog": 1.0,
+   "safe": 0.5,
+   "danger": 0.5,
+   "ctrl": 0.01,
+   "goal": 1000.0,
+   "goal_time": 0.0,
+   "caught": 1000.0,
+   "oob": 220.0,
+   "timeout": 500.0
+  }
+ },
+ "P13": {
+  "name": "time_pressure",
+  "kind": "single-term",
+  "weights": {
+   "step": 0.3,
+   "prog": 1.0,
+   "safe": 0.5,
+   "danger": 0.5,
+   "ctrl": 0.01,
+   "goal": 1000.0,
+   "goal_time": 0.0,
+   "caught": 220.0,
+   "oob": 220.0,
+   "timeout": 500.0
+  }
+ },
+ "P23": {
+  "name": "speed_bonus",
+  "kind": "single-term",
+  "weights": {
+   "step": 0.05,
+   "prog": 1.0,
+   "safe": 0.5,
+   "danger": 0.5,
+   "ctrl": 0.01,
+   "goal": 1000.0,
+   "goal_time": 2000.0,
+   "caught": 220.0,
+   "oob": 220.0,
+   "timeout": 500.0
+  }
+ },
+ "P18": {
+  "name": "aggressive",
+  "kind": "strategy",
+  "weights": {
+   "step": 0.2,
+   "prog": 3.0,
+   "safe": 0.0,
+   "danger": 0.0,
+   "ctrl": 0.01,
+   "goal": 1000.0,
+   "goal_time": 0.0,
+   "caught": 100.0,
+   "oob": 220.0,
+   "timeout": 500.0
+  }
+ },
+ "P19": {
+  "name": "cautious",
+  "kind": "strategy",
+  "weights": {
+   "step": 0.05,
+   "prog": 0.5,
+   "safe": 2.0,
+   "danger": 2.0,
+   "ctrl": 0.01,
+   "goal": 1000.0,
+   "goal_time": 0.0,
+   "caught": 1000.0,
+   "oob": 220.0,
+   "timeout": 100.0
+  }
+ },
+ "P21": {
+  "name": "sparse_prog",
+  "kind": "strategy",
+  "weights": {
+   "step": 0.0,
+   "prog": 0.25,
+   "safe": 0.0,
+   "danger": 0.0,
+   "ctrl": 0.0,
+   "goal": 1000.0,
+   "goal_time": 0.0,
+   "caught": 220.0,
+   "oob": 220.0,
+   "timeout": 500.0
+  }
+ },
+ "P22": {
+  "name": "safety_only",
+  "kind": "strategy",
+  "weights": {
+   "step": 0.05,
+   "prog": 0.0,
+   "safe": 1.0,
+   "danger": 1.0,
+   "ctrl": 0.01,
+   "goal": 1000.0,
+   "goal_time": 0.0,
+   "caught": 220.0,
+   "oob": 220.0,
+   "timeout": 500.0
+  }
+ },
+ "P24": {
+  "name": "dense_high",
+  "kind": "single-term",
+  "weights": {
+   "step": 0.05,
+   "prog": 2.0,
+   "safe": 1.0,
+   "danger": 1.0,
+   "ctrl": 0.01,
+   "goal": 1000.0,
+   "goal_time": 0.0,
+   "caught": 220.0,
+   "oob": 220.0,
+   "timeout": 500.0
+  }
+ }
+}

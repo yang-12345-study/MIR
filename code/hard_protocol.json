@@ -1,0 +1,84 @@
+{
+  "version": "fresh_paired_hard_final_v1",
+  "created_utc": "2026-11-11T09:51:52.133172+00:00",
+  "cases_per_domain": 1000,
+  "cps_policies": 207,
+  "baseline_tasks": 53,
+  "total_evaluation_tasks": 260,
+  "distribution": {
+    "3d": {
+      "diff": [
+        1.0,
+        1.08
+      ],
+      "yaw": [
+        45,
+        75
+      ],
+      "px": [
+        3800,
+        4500
+      ],
+      "gx": [
+        8500,
+        9500
+      ]
+    },
+    "aero": {
+      "diff": [
+        1.22,
+        1.32
+      ],
+      "yaw": [
+        45,
+        75
+      ],
+      "px": [
+        3800,
+        4500
+      ],
+      "gx": [
+        8500,
+        9500
+      ]
+    }
+  },
+  "physics": "original frozen per-domain physics; no axis80",
+  "freeze": "Every high-level checkpoint selected only by predeclared Medium-dev ordering before this Hard evaluation; all three seeds retained. Entire initial CPS grid reported.",
+  "cases_sha256": "578344309420163af61457969eb9b09fbf6da1170a5a9e04d4029294d0b288d6",
+  "policies_sha256": "616da18587f1ca02a4fa76c91fa71a490505c8eddd5b8e29ba994960d23be078",
+  "medium_winners_sha256": "81be77d35df6d4b499f778883ee6855914793b5cb07f175ae836b0d3cdffb387",
+  "task_manifest_sha256": "d63b13b1839303248674f483a9c1b1b0fdf9acdc0fb1bd7b30400b933cc28bcb",
+  "training_protocol_sha256": "d37ea0f3e7b871ec1ce712202073ed3a85b7917b24bbf3dc1a7195b2e57f2f9c",
+  "original_sampler_sha256": "76ee6433b78a81365da59c5ac2d8238c1b5fe914d6b6533ed9aa7fdf429ca4a9",
+  "checked_prior_case_manifests": [
+    {
+      "path": "development_cases.json",
+      "sha256": "020a6759853e868fe1737b486fadb0d735b7041b8ea557bcee1376df82034a2c"
+    },
+    {
+      "path": "cases_hard_report.json",
+      "sha256": "fb552e6c57c00266d2b8f985b48fb116c5fd593034e0ac0abcbef1ba071ad3ad"
+    },
+    {
+      "path": "cases_medium_fit.json",
+      "sha256": "3d44be2e98b76206fd44bb7f3079abdc45f3950e76c7520c610ee4f0765e5315"
+    },
+    {
+      "path": "reserved_validation_cases.json",
+      "sha256": "377a80dced48b41af389aaf3b156306e6f61bfb4d94a714eb7f29bf9c0a9e0bb"
+    }
+  ],
+  "seed_overlap_with_checked_manifests": false,
+  "training_and_dev_ranges_disjoint": true,
+  "inference": "deterministic batch one; frozen high-level and expert normalizers; period five, selected expert recomputed every physical step",
+  "fixed_task_reward": "unchanged R00 complete-control task reward; no new switching penalty",
+  "initial_state_hashes_required": true,
+  "failures_and_all_cases_retained": true,
+  "selection_after_hard": "Forbidden: no checkpoint, reward, scenario difficulty, expert pool or rule tuning based on this run; frozen Medium winners remain primary candidates.",
+  "reporting": "A/B/AB across all matched blocks and three seeds; matched-host single-expert gains; fixed Medium-selected k=2/3/4/6 pool results; retrospective maxima only if explicitly labeled.",
+  "exposure": "Old Hard cases and distribution-level outcomes were previously visible. These are new instances from the existing Hard distribution, not a claim of a completely blind historical study.",
+  "new_training": false,
+  "medium_audit_used": false,
+  "cps_rule_included": false
+}

@@ -1,0 +1,43 @@
+{
+  "version": "reward_pool_10x2_easy_50m_v1",
+  "domains": [
+    "3d",
+    "aero"
+  ],
+  "reward_ids": [
+    "R00",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09"
+  ],
+  "structures": [
+    "direct",
+    "pn_residual"
+  ],
+  "formal_jobs": 40,
+  "physical_steps_per_job": 50000000,
+  "seed": 0,
+  "workers_per_job": 8,
+  "rollout_samples_per_update": 32768,
+  "base_training_band": "easy",
+  "validation_band": "easy",
+  "validation_cases_per_domain": 256,
+  "checkpoint_interval_physical_steps": 500000,
+  "validation_interval_physical_steps": 5000000,
+  "selection": "Highest independent Easy success count; earlier checkpoint on ties; retain endpoint",
+  "physics": "Original frozen 3d and Aero; no axis80 modification; fixed per domain",
+  "normalizer": "Independent training statistics per expert; validation does not update statistics",
+  "no_medium_or_hard_evaluation": true,
+  "reward_component_logging": "worker 0 episodes plus every validation episode",
+  "budget_rounding": "Full rollout endpoint is 50003968 physical transitions (requested 50000000); <1 rollout excess",
+  "initialization": "fresh random weights, paired seed 0; no smoke/benchmark checkpoint reuse",
+  "noninferiority_margin_pp": null,
+  "note": "Performance pool selection is a later Medium development task; no success guarantee",
+  "created_utc": "2026-11-09T16:10:37.048917+00:00"
+}

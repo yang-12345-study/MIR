@@ -1,0 +1,6 @@
+{
+ "host_a": {"root": "/path/to/project", "budget": 64, "small": false,
+            "python": ["/path/to/python"], "env": {}},
+ "host_b": {"root": "/path/to/project", "budget": 32, "small": true,
+            "python": ["/path/to/python"], "env": {"PYTHONPATH": "/path/to/site-packages"}}
+}
