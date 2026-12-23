@@ -177,7 +177,7 @@ def run(args):
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--algo',choices=['SAC','TD3'],required=True)
     ap.add_argument('--domain',choices=['3d','aero'],required=True)
-    ap.add_argument('--reward-id',choices=[f'R{i:02d}' for i in range(10)],required=True)
+    ap.add_argument('--reward-id',choices=[f'R{i:02d}' for i in range(10)]+['O00','O01','P01','P02','P03','P04'],required=True)
     ap.add_argument('--structure',choices=['direct','pn_residual'],required=True)
     ap.add_argument('--workers',type=int,default=8);ap.add_argument('--seed',type=int,default=0)
     ap.add_argument('--budget',type=int,default=10_000_000);ap.add_argument('--validation-interval',type=int,default=1_000_000)

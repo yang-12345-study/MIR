@@ -13,14 +13,15 @@ ap.add_argument('--max', type=int, default=2)
 ap.add_argument('--workers', type=int, default=8)
 ap.add_argument('--frac', type=float, default=0.92)
 ap.add_argument('--queues', nargs='*', default=['queue'])
+ap.add_argument('--algos', nargs='*', default=None, help='only evaluate runs under these runs/<ALGO> dirs')
 a = ap.parse_args()
 R = Path(a.root); EV = R / 'eval'; (EV / 'logs').mkdir(parents=True, exist_ok=True)
 lock = open(EV / 'watch.lock', 'a'); fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 host = json.loads((R / 'queue' / 'host.json').read_text())
 py = host['python']; env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1',
                                 CUDA_VISIBLE_DEVICES='', PYTHONNOUSERSITE='1', **host.get('env', {}))
-pat = re.compile(r'^(3d|aero)_([RP]\d\d)_(direct|pn_residual)_s(\d)$')
-ALGO = {'PPOP': 'PPO'}
+pat = re.compile(r'^(3d|aero)_([ROP]\d\d)_(direct|pn_residual)_s(\d)$')
+ALGO = {'PPOP': 'PPO', 'PPOL': 'PPO'}
 running = {}; failed = {}; last = 0
 while True:
     for k, (p, f) in list(running.items()):
@@ -30,6 +31,7 @@ while True:
     todo = []
     for done in sorted(R.glob('runs/*/*/completed.json')):
         run = done.parent; algo = run.parent.name; m = pat.match(run.name)
+        if a.algos and algo not in a.algos: continue
         if not m or not (run / 'selected' / 'model.zip').exists(): continue
         key = f'{algo}/{run.name}'; out = EV / algo / (run.name + '.json')
         if out.exists() or key in running or failed.get(key, 0) >= 2: continue

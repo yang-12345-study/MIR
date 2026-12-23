@@ -1,0 +1,121 @@
+{
+  "version": "observation_iid_gaussian_v1",
+  "perturbed_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "base_sigma_by_index": [
+    0.01,
+    0.01,
+    0.005,
+    0.005,
+    0.005,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.005,
+    0.005,
+    0.005,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.005,
+    0.005,
+    0.005,
+    0.01,
+    0.01,
+    0.01
+  ],
+  "noise_levels": {
+    "N0": 0.0,
+    "N1": 1.0,
+    "N2": 2.0,
+    "N3": 4.0
+  },
+  "training_level": "N1",
+  "coordinate_system": "raw environment observation channels before policy VecNormalize; those channels already use environment physical scales",
+  "field_groups": {
+    "goal": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "pursuer1": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "pursuer2": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "field_order_per_group": [
+    "distance_scaled",
+    "radial_velocity_div400",
+    "los_x",
+    "los_y",
+    "los_z",
+    "los_rate_x_div01",
+    "los_rate_y_div01",
+    "los_rate_z_div01"
+  ],
+  "temporal_process": "independent Gaussian per physical observation; one draw per physical timestamp, cached between controller and expert calls",
+  "shared_measurement": "both frozen experts and gate consume exactly the same noisy observation; action-derived gate features recomputed from those experts",
+  "unperturbed": "indices>=24; true dynamics, reward and terminal remain unchanged",
+  "postprocessing": {
+    "distance_indices": [
+      0,
+      8,
+      16
+    ],
+    "distance_min": 0.0,
+    "renormalize_los": false,
+    "clip_noise": false
+  },
+  "rng": "numpy default_rng(SeedSequence([noise_seed, episode_or_case_id])); scenario RNG independent",
+  "training_stream": "episode index starts at zero per worker, increments on reset",
+  "evaluation_stream": "case_id maps directly to episode_or_case_id; paired across methods"
+}

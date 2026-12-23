@@ -51,7 +51,61 @@
 
 - 种子：0/1/2。专家编号为 `<域>_<奖励>_<结构>_s<种子>`。
 - 训练和选择都不接触 Medium/Hard。
-- `train_offpolicy.py` 只支持 R00–R09。奖励阶梯 O00–P04 用 `train.py`，策略差异奖励和 LLM 奖励用 `train_llmr.py`。
+- PPO 的奖励阶梯 O00–P04 用 `train.py`，SAC / TD3 用 `train_offpolicy.py` 或其修复版（3.2 节）；策略差异奖励和 LLM 奖励用 `train_llmr.py`。
+
+### 3.1 任务难度课程（pure 结构的无过程奖励）
+
+`code/train_cur.py`（PPO）和 `code/train_offpolicy_cur.py`（SAC / TD3）只多一个任务难度课程，奖励不变。课程环境在 `code/curriculum_env.py`。这两个训练脚本由 `scripts/make_train_cur.py`、`scripts/make_train_off_cur.py` 从原训练脚本生成。
+
+- 难度级 κ ∈ [0, 1]，只作用于训练场景：
+
+| 项 | κ = 0 | κ = 1（与 Easy 相同） | 变化方式 |
+|---|---|---|---|
+| 目标距离 gx | ×0.1 | ×1 | 线性 |
+| 初始偏航 yaw | ×0 | ×1 | 线性 |
+| 追踪者速度 | ×1 | ×1 | 不变 |
+| 目标半径 | 1000 m | 20 m | 对数线性 |
+
+- 升级规则：
+  - 当前级别已完成至少 100 个训练回合，且最近 200 个回合的成功率不低于 50% 时，κ 加 0.05；
+  - κ 只升不降，升到 1 后继续在 Easy 上训练到预算结束；
+  - PPO 每个 rollout 结束后检查一次，SAC / TD3 每个向量步检查一次。
+- κ = 1 时场景采样、随机数和目标半径都与标准 Easy 环境相同。
+- 验证、选点和测试不变：验证始终用真实 Easy（半径 20 m）。
+- 参数默认值在 `CUR_DEFAULT`，可用 `--cur-<名>` 覆盖，例如 `--cur-threshold 0.5`。
+
+```
+python train_cur.py --domain 3d --reward-id O01 --structure direct --workers 8 --seed 0 --output runs/PPOC/3d_O01_direct_s0
+```
+
+### 3.2 SAC / TD3 修复版（pn_residual）
+
+`code/train_offpolicy_fix.py` 由 `scripts/make_train_off_fix.py` 从 `train_offpolicy.py` 生成。它多了四个开关，全部关闭时与原脚本相同，奖励不变：
+
+| 开关 | 作用 |
+|---|---|
+| `--absorbing oob` | 只有真正的超时（`info['done_timeout']`）继续自举，越界变为吸收态（`all`：所有结局都为吸收态） |
+| `--n-step N` | N 步 TD 目标（在采样时沿同一环境列累加，遇到回合结束即停） |
+| `--zero-init 1` | actor 输出层置零（TD3）或均值层置零（SAC），初始残差为 0，即纯 PN |
+| `--actor-burnin S` | 前 S 个物理步只训练 critic |
+
+变体代号：
+
+| 代号 | 开关 |
+|---|---|
+| A | `--absorbing oob` |
+| H | `--gamma 0.999 --n-step 10` |
+| R（TD3） | `--zero-init 1 --actor-burnin 200000` |
+| Z（SAC） | `--zero-init 1` |
+
+SDRL 底层用 TD3 AHR 和 SAC AHZ。两者共同的设置：300 万步，每 50 万步做一次 Easy 256 案例验证，关闭奖励归一化，奖励 ×0.01，学习率 1e-4。
+
+```
+python train_offpolicy_fix.py --algo TD3 --domain 3d --reward-id O01 --structure pn_residual --workers 8 --seed 0 --budget 3000000 --validation-interval 500000 --norm-reward 0 --reward-scale 0.01 --lr 1e-4 --absorbing oob --gamma 0.999 --n-step 10 --zero-init 1 --actor-burnin 200000 --output runs/FIX/TD3_AHR_3d_O01_pn_residual_s0
+python train_offpolicy_fix.py --algo SAC --domain 3d --reward-id O01 --structure pn_residual --workers 8 --seed 0 --budget 3000000 --validation-interval 500000 --norm-reward 0 --reward-scale 0.01 --lr 1e-4 --absorbing oob --gamma 0.999 --n-step 10 --zero-init 1 --output runs/FIX/SAC_AHZ_3d_O01_pn_residual_s0
+```
+
+- `verify/test_nstep.py <code 目录>`：用暴力计算核对 N 步缓冲，并检查三种 absorbing 模式。
 
 ## 4 评测
 
